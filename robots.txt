@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kavitaramana.github.io/azad-works-file-recovery/sitemap.xml
