@@ -1,5 +1,5 @@
 // Update this with your exact GitHub username and repository name
-const GITHUB_REPO = "azad-works/file-recovery";
+const GITHUB_REPO = "/kavitaramana/azad-works-file-recovery";
 
 document.addEventListener("DOMContentLoaded", () => {
     initFaqAccordion();
@@ -44,11 +44,11 @@ async function syncLatestRelease() {
     const repoLink = document.getElementById("repo-link");
 
     if (repoLink) {
-        repoLink.href = `https://github.com{GITHUB_REPO}`;
+        repoLink.href = `https://github.com${GITHUB_REPO}`;
     }
 
     try {
-        const response = await fetch(`https://github.com{GITHUB_REPO}/releases/latest`);
+        const response = await fetch(`https://github.com${GITHUB_REPO}/releases/latest`);
         if (!response.ok) return;
 
         const release = await response.json();
