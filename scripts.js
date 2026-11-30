@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initFaqAccordion();
     syncLatestRelease();
     setCopyrightYear();
+    initScreenshotSlider();
+
 });
 
 // 1. Interactive FAQ Accordion
@@ -74,3 +76,64 @@ function setCopyrightYear() {
         yearEl.textContent = new Date().getFullYear();
     }
 }
+
+
+// 4. Auto-Sliding Screenshot Carousel (pauses on hover)
+function initScreenshotSlider() {
+    const track = document.getElementById("carousel-track");
+    const slides = document.querySelectorAll(".carousel-slide");
+    const dots = document.querySelectorAll(".carousel-dots .dot");
+    const prevBtn = document.getElementById("prev-slide");
+    const nextBtn = document.getElementById("next-slide");
+    const container = document.querySelector(".screenshot-box");
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+    let slideInterval;
+
+    function goToSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === currentIndex);
+        });
+    }
+
+    function startAutoSlide() {
+        slideInterval = setInterval(() => {
+            goToSlide(currentIndex + 1);
+        }, 3500); // Advances every 3.5 seconds
+    }
+
+    function resetAutoSlide() {
+        clearInterval(slideInterval);
+        startAutoSlide();
+    }
+
+    prevBtn?.addEventListener("click", () => {
+        goToSlide(currentIndex - 1);
+        resetAutoSlide();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+        goToSlide(currentIndex + 1);
+        resetAutoSlide();
+    });
+
+    dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+            const idx = parseInt(dot.getAttribute("data-index"), 10);
+            goToSlide(idx);
+            resetAutoSlide();
+        });
+    });
+
+    // Pause auto-slide when user hovers over the screenshot to inspect it
+    container?.addEventListener("mouseenter", () => clearInterval(slideInterval));
+    container?.addEventListener("mouseleave", startAutoSlide);
+
+    startAutoSlide();
+}
+
